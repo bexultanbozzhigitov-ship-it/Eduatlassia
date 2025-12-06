@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from app.core.config import settings
-from app.api import universities, programs, admissions, tours, international, comparison, ai_chat
+from app.api import universities, programs, admissions, tours, international, comparison, ai_chat, auth, recommendations
 from app.database import engine, Base
 
 # Create database tables
@@ -23,6 +23,8 @@ app.add_middleware(
 )
 
 # Include routers
+app.include_router(auth.router, prefix="/api/auth", tags=["Auth"])
+app.include_router(recommendations.router, prefix="/api/recommendations", tags=["Recommendations"])
 app.include_router(universities.router, prefix="/api/universities", tags=["Universities"])
 app.include_router(programs.router, prefix="/api/programs", tags=["Programs"])
 app.include_router(admissions.router, prefix="/api/admissions", tags=["Admissions"])

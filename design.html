@@ -1,0 +1,2132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UniVerse | Каталог университетов будущего</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=Montserrat:wght@800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Динамические переменные для темы */
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --background-color: #0f0f23;
+            --surface-color: #1a1a2e;
+            --text-color: #f0f2ff;
+            --text-secondary: #a0a8cc;
+            --border-color: #2a3455;
+            --shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+            --shadow-strong: 0 20px 60px rgba(99, 102, 241, 0.2);
+            --gradient: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            --gradient-accent: linear-gradient(135deg, var(--accent-color), #00a8ff);
+            --gradient-text: linear-gradient(90deg, #6366f1, #8b5cf6, #06b6d4);
+            --neon-glow: 0 0 20px rgba(99, 102, 241, 0.7);
+        }
+
+        .light-theme {
+            --primary-color: #4f46e5;
+            --secondary-color: #7c3aed;
+            --accent-color: #0891b2;
+            --background-color: #f8fafc;
+            --surface-color: #ffffff;
+            --text-color: #0f172a;
+            --text-secondary: #475569;
+            --border-color: #e2e8f0;
+            --shadow: 0 10px 30px rgba(99, 102, 241, 0.1);
+            --shadow-strong: 0 20px 60px rgba(99, 102, 241, 0.15);
+            --neon-glow: 0 0 15px rgba(79, 70, 229, 0.5);
+        }
+
+        .colorful-theme {
+            --primary-color: #ff6b9d;
+            --secondary-color: #ff9e6b;
+            --accent-color: #6bffd9;
+            --background-color: #0f0f1a;
+            --surface-color: #1a1a2e;
+            --text-color: #f0f2ff;
+            --text-secondary: #c0c8ff;
+            --border-color: #3a3a5e;
+            --gradient: linear-gradient(135deg, #ff6b9d, #ff9e6b);
+            --gradient-accent: linear-gradient(135deg, #6bffd9, #00a8ff);
+            --gradient-text: linear-gradient(90deg, #ff6b9d, #ff9e6b, #6bffd9);
+            --neon-glow: 0 0 20px rgba(255, 107, 157, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            transition: background-color 0.5s ease, color 0.3s ease, border-color 0.5s ease, transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), opacity 0.5s ease;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Фон с частицами */
+        .particles-background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            opacity: 0.5;
+        }
+
+        h1, h2, h3, h4, h5 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Неоновая рамка для контейнеров */
+        .neon-border {
+            position: relative;
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        .neon-border::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: var(--gradient);
+            border-radius: 22px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .neon-border:hover::before {
+            opacity: 1;
+            animation: neon-pulse 2s infinite alternate;
+        }
+
+        @keyframes neon-pulse {
+            0% { opacity: 0.5; }
+            100% { opacity: 1; }
+        }
+
+        /* Анимированная шапка */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(26, 26, 46, 0.9);
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.2);
+            transform: translateY(0);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.5s;
+        }
+
+        header.hidden {
+            transform: translateY(-100%);
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 2rem;
+            font-weight: 900;
+            font-family: 'Montserrat', sans-serif;
+            position: relative;
+            text-decoration: none;
+        }
+
+        .logo-text {
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            letter-spacing: 1px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.8rem;
+            box-shadow: var(--neon-glow);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-color);
+            font-weight: 500;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 8px 0;
+            transition: all 0.3s;
+        }
+
+        nav a:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background: var(--gradient);
+            transition: width 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 10px;
+        }
+
+        nav a:hover:after, nav a.active:after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px rgba(99, 102, 241, 0.5);
+        }
+
+        .theme-switcher {
+            display: flex;
+            gap: 10px;
+            background-color: rgba(26, 26, 46, 0.7);
+            padding: 8px;
+            border-radius: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .theme-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-size: 1.3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .theme-btn:hover {
+            color: white;
+        }
+
+        .theme-btn.active {
+            color: white;
+            background: var(--gradient);
+            box-shadow: var(--neon-glow);
+        }
+
+        /* Главная страница */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            padding-top: 100px;
+        }
+
+        .hero-content {
+            max-width: 900px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.5rem;
+            line-height: 1.1;
+            margin-bottom: 30px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+            animation: textGlow 3s infinite alternate;
+        }
+
+        @keyframes textGlow {
+            0% { text-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+            100% { text-shadow: 0 0 30px rgba(99, 102, 241, 0.5); }
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 50px;
+            max-width: 700px;
+        }
+
+        .cta-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            padding: 20px 45px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-strong);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(99, 102, 241, 0.4), var(--neon-glow);
+        }
+
+        /* Интерактивный фон с движущимися элементами */
+        .interactive-background {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-shape {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.1;
+            filter: blur(40px);
+            animation: floatShape 25s infinite linear;
+        }
+
+        .floating-shape:nth-child(1) {
+            width: 400px;
+            height: 400px;
+            top: 10%;
+            right: 5%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            width: 300px;
+            height: 300px;
+            bottom: 20%;
+            left: 10%;
+            animation-delay: -5s;
+            background: var(--gradient-accent);
+        }
+
+        .floating-shape:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            top: 50%;
+            right: 20%;
+            animation-delay: -10s;
+        }
+
+        @keyframes floatShape {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(90deg); }
+            50% { transform: translate(0, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Анимированные цифры статистики */
+        .stats-section {
+            padding: 100px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 70px;
+        }
+
+        .stat-card {
+            background: rgba(26, 26, 46, 0.5);
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-10px);
+            box-shadow: var(--shadow-strong), var(--neon-glow);
+        }
+
+        .stat-number {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1;
+            margin-bottom: 10px;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+        }
+
+        /* Карточки университетов с 3D эффектом */
+        .universities-section {
+            padding: 150px 0;
+        }
+
+        .universities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(380px, 1fr));
+            gap: 40px;
+            margin-top: 70px;
+        }
+
+        .university-card {
+            background: var(--surface-color);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .university-card:hover {
+            transform: translateY(-20px);
+            box-shadow: var(--shadow-strong), var(--neon-glow);
+        }
+
+        .university-image {
+            height: 220px;
+            width: 100%;
+            background: var(--gradient);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .university-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.8s;
+        }
+
+        .university-card:hover .university-image img {
+            transform: scale(1.2);
+        }
+
+        .university-rating {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px 18px;
+            border-radius: 50px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .university-content {
+            padding: 30px;
+        }
+
+        .university-content h3 {
+            font-size: 1.7rem;
+            margin-bottom: 15px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .university-location {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+            font-size: 1rem;
+        }
+
+        .university-description {
+            color: var(--text-secondary);
+            margin-bottom: 25px;
+            line-height: 1.7;
+        }
+
+        .university-programs {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .program-tag {
+            background: rgba(99, 102, 241, 0.15);
+            color: var(--primary-color);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            transition: all 0.3s;
+        }
+
+        .program-tag:hover {
+            background: rgba(99, 102, 241, 0.3);
+            transform: translateY(-3px);
+        }
+
+        .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .view-details {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            position: relative;
+            padding: 8px 0;
+        }
+
+        .view-details:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--gradient);
+            transition: width 0.4s;
+        }
+
+        .view-details:hover:after {
+            width: 100%;
+        }
+
+        .favorite-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .favorite-btn:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: scale(1.1);
+        }
+
+        .favorite-btn.active {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+        }
+
+        /* Стили для страниц */
+        .page-content {
+            padding: 180px 0 100px;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            margin-bottom: 80px;
+            text-align: center;
+            position: relative;
+        }
+
+        .page-header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            background: var(--gradient-text);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 10px 30px rgba(99, 102, 241, 0.3);
+        }
+
+        .page-header p {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Фильтры для каталога */
+        .filters-container {
+            background: var(--surface-color);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 50px;
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            box-shadow: var(--shadow);
+        }
+
+        .filters-title {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .filters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .filter-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .filter-label {
+            font-weight: 600;
+            color: var(--text-color);
+        }
+
+        .filter-select {
+            padding: 15px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: var(--text-color);
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Страница ИИ-помощника */
+        .assistant-container {
+            display: grid;
+            grid-template-columns: 350px 1fr;
+            gap: 40px;
+            height: 700px;
+        }
+
+        .assistant-sidebar {
+            background: var(--surface-color);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .assistant-info {
+            padding: 40px 30px;
+            text-align: center;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .ai-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--gradient);
+            margin: 0 auto 25px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            box-shadow: var(--neon-glow);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(99, 102, 241, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(99, 102, 241, 0); }
+        }
+
+        .assistant-main {
+            background: var(--surface-color);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .chat-header {
+            padding: 30px;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+            text-align: center;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-messages {
+            flex-grow: 1;
+            padding: 30px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .message {
+            max-width: 80%;
+            padding: 20px 25px;
+            border-radius: 20px;
+            line-height: 1.6;
+            position: relative;
+            animation: messageAppear 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes messageAppear {
+            0% { opacity: 0; transform: translateY(20px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .message.ai {
+            background: rgba(99, 102, 241, 0.1);
+            align-self: flex-start;
+            border-bottom-left-radius: 5px;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .message.user {
+            background: var(--gradient);
+            color: white;
+            align-self: flex-end;
+            border-bottom-right-radius: 5px;
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .chat-input-container {
+            padding: 30px;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            display: flex;
+            gap: 20px;
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .chat-input {
+            flex-grow: 1;
+            padding: 20px 25px;
+            border-radius: 50px;
+            border: 2px solid rgba(99, 102, 241, 0.3);
+            background: rgba(0, 0, 0, 0.2);
+            color: var(--text-color);
+            font-size: 1.1rem;
+            font-family: 'Poppins', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
+
+        .send-button {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            background: var(--gradient);
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+            box-shadow: var(--shadow);
+        }
+
+        .send-button:hover {
+            transform: scale(1.1);
+            box-shadow: var(--neon-glow);
+        }
+
+        .quick-questions {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+            padding: 30px;
+            flex-grow: 1;
+        }
+
+        .quick-question {
+            padding: 18px 25px;
+            background: rgba(99, 102, 241, 0.1);
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+
+        .quick-question:hover {
+            background: rgba(99, 102, 241, 0.2);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.2);
+        }
+
+        /* Интерактивная таблица программ */
+        .programs-table-container {
+            background: var(--surface-color);
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(99, 102, 241, 0.1);
+            overflow-x: auto;
+        }
+
+        .programs-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 1000px;
+        }
+
+        .programs-table thead {
+            background: rgba(99, 102, 241, 0.1);
+        }
+
+        .programs-table th {
+            padding: 25px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--primary-color);
+            border-bottom: 2px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .programs-table td {
+            padding: 25px;
+            text-align: left;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1);
+        }
+
+        .programs-table tbody tr:hover {
+            background: rgba(99, 102, 241, 0.05);
+        }
+
+        .apply-button {
+            padding: 12px 25px;
+            background: var(--gradient);
+            color: white;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+        }
+
+        .apply-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(99, 102, 241, 0.3);
+        }
+
+        /* Кастомный скроллбар */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        /* Анимированный подвал */
+        footer {
+            background: var(--surface-color);
+            padding: 100px 0 40px;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 60px;
+            margin-bottom: 70px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 30px;
+            color: var(--primary-color);
+            position: relative;
+            display: inline-block;
+        }
+
+        .footer-column h3:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: var(--gradient);
+            border-radius: 10px;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column ul li {
+            margin-bottom: 15px;
+        }
+
+        .footer-column ul li a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .footer-column ul li a:hover {
+            color: var(--primary-color);
+            transform: translateX(5px);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(99, 102, 241, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            text-decoration: none;
+            transition: all 0.3s;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+        }
+
+        .social-link:hover {
+            background: var(--gradient);
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: var(--neon-glow);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 40px;
+            border-top: 1px solid rgba(99, 102, 241, 0.1);
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* Анимации для появления элементов при скролле */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Модальное окно для деталей университета */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+            animation: modalAppear 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalAppear {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--surface-color);
+            border-radius: 30px;
+            max-width: 900px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            box-shadow: var(--shadow-strong), var(--neon-glow);
+        }
+
+        .modal-close {
+            position: absolute;
+            top: 25px;
+            right: 25px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            color: white;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+
+        .modal-close:hover {
+            background: rgba(99, 102, 241, 0.3);
+            transform: rotate(90deg);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .hero h1 { font-size: 3.5rem; }
+            .page-header h1 { font-size: 3rem; }
+            .stats-container { grid-template-columns: repeat(2, 1fr); }
+            .assistant-container { grid-template-columns: 1fr; height: auto; }
+            .footer-content { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .page-header h1 { font-size: 2.5rem; }
+            .stats-container { grid-template-columns: 1fr; }
+            .universities-grid { grid-template-columns: 1fr; }
+            .header-content { flex-direction: column; gap: 20px; }
+            nav ul { gap: 20px; flex-wrap: wrap; justify-content: center; }
+            .footer-content { grid-template-columns: 1fr; }
+            .filters-grid { grid-template-columns: 1fr; }
+            .stat-number { font-size: 2.8rem; }
+            .assistant-container { height: 800px; }
+        }
+
+        /* Скрытие/показ страниц */
+        .page {
+            display: none;
+            animation: pageTransition 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes pageTransition {
+            0% { opacity: 0; transform: translateY(30px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        /* Индикатор загрузки */
+        .loader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--background-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.5s, visibility 0.5s;
+        }
+
+        .loader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-circle {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 5px solid transparent;
+            border-top-color: var(--primary-color);
+            animation: spin 1s linear infinite;
+            position: relative;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Анимация частиц для фона */
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: var(--gradient);
+            opacity: 0.3;
+        }
+    </style>
+</head>
+<body>
+    <!-- Прелоадер -->
+    <div class="loader" id="loader">
+        <div class="loader-circle"></div>
+    </div>
+
+    <!-- Модальное окно для деталей университета -->
+    <div class="modal" id="university-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modal-content"></div>
+        </div>
+    </div>
+
+    <!-- Фон с частицами -->
+    <div class="particles-background" id="particles-background"></div>
+
+    <!-- Шапка сайта -->
+    <header id="main-header">
+        <div class="container header-content">
+            <a href="#" class="logo" data-page="home">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">UniVerse</div>
+            </a>
+            
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Главная</a></li>
+                    <li><a href="#" class="nav-link" data-page="catalog">Университеты</a></li>
+                    <li><a href="#" class="nav-link" data-page="programs">Программы</a></li>
+                    <li><a href="#" class="nav-link" data-page="assistant">ИИ-помощник</a></li>
+                </ul>
+            </nav>
+            
+            <div class="theme-switcher">
+                <button class="theme-btn active" data-theme="dark" title="Тёмная тема">
+                    <i class="fas fa-moon"></i>
+                </button>
+                <button class="theme-btn" data-theme="light" title="Светлая тема">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="theme-btn" data-theme="colorful" title="Цветная тема">
+                    <i class="fas fa-palette"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главная страница -->
+    <section class="page active" id="home-page">
+        <div class="hero">
+            <div class="interactive-background">
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+                <div class="floating-shape"></div>
+            </div>
+            
+            <div class="container">
+                <div class="hero-content reveal">
+                    <h1>Образование нового поколения</h1>
+                    <p>Откройте мир возможностей с первым в мире интеллектуальным каталогом университетов. ИИ-помощник подберёт идеальную программу, основанную на ваших интересах и потенциале.</p>
+                    <a href="#" class="cta-button" data-page="catalog">
+                        <span>Начать поиск</span>
+                        <i class="fas fa-rocket"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Статистика -->
+        <div class="stats-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="reveal">UniVerse в цифрах</h2>
+                    <p class="reveal">Мы помогаем тысячам студентов по всему миру найти свой идеальный университет</p>
+                </div>
+                
+                <div class="stats-container">
+                    <div class="stat-card reveal">
+                        <div class="stat-number" id="stat1">0</div>
+                        <div class="stat-label">Университетов в каталоге</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number" id="stat2">0</div>
+                        <div class="stat-label">Образовательных программ</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number" id="stat3">0</div>
+                        <div class="stat-label">Счастливых студентов</div>
+                    </div>
+                    <div class="stat-card reveal">
+                        <div class="stat-number" id="stat4">0%</div>
+                        <div class="stat-label">Успешных поступлений</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Избранные университеты -->
+        <div class="universities-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2 class="reveal">Топ университеты мира</h2>
+                    <p class="reveal">Ведущие учебные заведения, отобранные нашими экспертами и ИИ-системой</p>
+                </div>
+                
+                <div class="universities-grid" id="featured-universities">
+                    <!-- Карточки университетов будут добавлены через JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница каталога университетов -->
+    <section class="page" id="catalog-page">
+        <div class="container page-content">
+            <div class="page-header">
+                <h1>Каталог университетов</h1>
+                <p>Исследуйте более 500 университетов по всему миру с продвинутыми фильтрами и персонализированными рекомендациями</p>
+            </div>
+            
+            <div class="filters-container reveal">
+                <div class="filters-title">
+                    <i class="fas fa-sliders-h"></i>
+                    <span>Фильтры поиска</span>
+                </div>
+                <div class="filters-grid">
+                    <div class="filter-group">
+                        <label class="filter-label">Страна</label>
+                        <select class="filter-select" id="country-filter">
+                            <option value="all">Все страны</option>
+                            <option value="russia">Россия</option>
+                            <option value="usa">США</option>
+                            <option value="uk">Великобритания</option>
+                            <option value="germany">Германия</option>
+                            <option value="france">Франция</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Рейтинг</label>
+                        <select class="filter-select" id="rating-filter">
+                            <option value="all">Любой рейтинг</option>
+                            <option value="9+">9.0+</option>
+                            <option value="8+">8.0+</option>
+                            <option value="7+">7.0+</option>
+                            <option value="6+">6.0+</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Программы</label>
+                        <select class="filter-select" id="program-filter">
+                            <option value="all">Все программы</option>
+                            <option value="it">IT и технологии</option>
+                            <option value="business">Бизнес и экономика</option>
+                            <option value="medicine">Медицина</option>
+                            <option value="engineering">Инженерия</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label class="filter-label">Стоимость</label>
+                        <select class="filter-select" id="price-filter">
+                            <option value="all">Любая стоимость</option>
+                            <option value="low">До 200,000 ₽/год</option>
+                            <option value="medium">200,000 - 500,000 ₽/год</option>
+                            <option value="high">От 500,000 ₽/год</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="universities-grid" id="catalog-universities">
+                <!-- Карточки университетов будут добавлены через JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница программ -->
+    <section class="page" id="programs-page">
+        <div class="container page-content">
+            <div class="page-header">
+                <h1>Программы обучения</h1>
+                <p>Сравните программы бакалавриата, магистратуры и аспирантуры в ведущих университетах мира</p>
+            </div>
+            
+            <div class="programs-table-container reveal">
+                <table class="programs-table">
+                    <thead>
+                        <tr>
+                            <th>Программа</th>
+                            <th>Университет</th>
+                            <th>Длительность</th>
+                            <th>Стоимость (год)</th>
+                            <th>Язык</th>
+                            <th>Действия</th>
+                        </tr>
+                    </thead>
+                    <tbody id="programs-table-body">
+                        <!-- Данные программ будут добавлены через JavaScript -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Страница ИИ-помощника -->
+    <section class="page" id="assistant-page">
+        <div class="container page-content">
+            <div class="page-header">
+                <h1>ИИ-помощник по подбору вуза</h1>
+                <p>Задайте вопросы о поступлении, программах обучения или требованиях университетов</p>
+            </div>
+            
+            <div class="assistant-container">
+                <div class="assistant-sidebar">
+                    <div class="assistant-info">
+                        <div class="ai-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <h3>EduAssistant AI</h3>
+                        <p>Ваш персональный помощник по выбору образования</p>
+                    </div>
+                    
+                    <div class="quick-questions">
+                        <div class="quick-question" data-question="Какие университеты лучше для IT-специальностей?">IT-специальности</div>
+                        <div class="quick-question" data-question="Как поступить на бюджет?">Поступление на бюджет</div>
+                        <div class="quick-question" data-question="Какие нужны документы для поступления?">Необходимые документы</div>
+                        <div class="quick-question" data-question="Где можно учиться бесплатно за рубежом?">Бесплатное обучение за рубежом</div>
+                        <div class="quick-question" data-question="Как выбрать специальность?">Выбор специальности</div>
+                        <div class="quick-question" data-question="Какие стипендии доступны?">Стипендии и гранты</div>
+                    </div>
+                </div>
+                
+                <div class="assistant-main">
+                    <div class="chat-header">
+                        <h3>Чат с EduAssistant</h3>
+                        <p>Задайте любой вопрос о высшем образовании</p>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages">
+                        <div class="message ai">
+                            <p>Привет! Я ваш ИИ-помощник по подбору университетов и программ обучения. Задайте мне любой вопрос о высшем образовании, и я постараюсь помочь!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Введите ваш вопрос...">
+                        <button class="send-button" id="send-button">
+                            <i class="fas fa-paper-plane"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал сайта -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>UniVerse</h3>
+                    <p>Самый современный каталог университетов с искусственным интеллектом для подбора идеального образования.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-youtube"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Навигация</h3>
+                    <ul>
+                        <li><a href="#" data-page="home"><i class="fas fa-home"></i> Главная</a></li>
+                        <li><a href="#" data-page="catalog"><i class="fas fa-university"></i> Университеты</a></li>
+                        <li><a href="#" data-page="programs"><i class="fas fa-graduation-cap"></i> Программы</a></li>
+                        <li><a href="#" data-page="assistant"><i class="fas fa-robot"></i> ИИ-помощник</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li><a href="mailto:info@universe.edu"><i class="fas fa-envelope"></i> info@universe.edu</a></li>
+                        <li><a href="tel:+78001234567"><i class="fas fa-phone"></i> 8 (800) 123-45-67</a></li>
+                        <li><i class="fas fa-map-marker-alt"></i> Москва, ул. Образовательная, 15</li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Полезные ссылки</h3>
+                    <ul>
+                        <li><a href="#"><i class="fas fa-question-circle"></i> Помощь</a></li>
+                        <li><a href="#"><i class="fas fa-file-alt"></i> Условия использования</a></li>
+                        <li><a href="#"><i class="fas fa-shield-alt"></i> Политика конфиденциальности</a></li>
+                        <li><a href="#"><i class="fas fa-blog"></i> Блог</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                <p>&copy; 2023 UniVerse. Все права защищены. Сайт является демонстрационным проектом.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Данные университетов
+        const universities = [
+            {
+                id: 1,
+                name: "Московский государственный университет",
+                location: "Москва, Россия",
+                rating: 8.7,
+                image: "https://images.unsplash.com/photo-1523059623039-a9ed027e7fad?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                description: "Ведущий и крупнейший вуз России, основанный в 1755 году. Один из центров мировой науки и образования.",
+                programs: ["Бакалавриат", "Магистратура", "Аспирантура", "MBA"],
+                featured: true,
+                country: "russia",
+                price: "medium",
+                programsList: ["Информационные технологии", "Биология", "Физика", "Химия", "Экономика"]
+            },
+            {
+                id: 2,
+                name: "Стэнфордский университет",
+                location: "Стэнфорд, США",
+                rating: 9.8,
+                image: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                description: "Один из самых престижных университетов мира, расположенный в Кремниевой долине.",
+                programs: ["Инженерия", "Компьютерные науки", "Бизнес", "Медицина"],
+                featured: true,
+                country: "usa",
+                price: "high",
+                programsList: ["Компьютерные науки", "Искусственный интеллект", "Биомедицинская инженерия", "Бизнес-администрирование"]
+            },
+            {
+                id: 3,
+                name: "Кембриджский университет",
+                location: "Кембридж, Великобритания",
+                rating: 9.6,
+                image: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                description: "Второй по возрасту университет в англоязычном мире, известный своими академическими традициями.",
+                programs: ["Естественные науки", "Гуманитарные науки", "Инженерия", "Медицина"],
+                featured: true,
+                country: "uk",
+                price: "high",
+                programsList: ["Физика", "Математика", "История", "Медицина", "Инженерия"]
+            },
+            {
+                id: 4,
+                name: "Токийский университет",
+                location: "Токио, Япония",
+                rating: 9.2,
+                image: "https://images.unsplash.com/photo-1589998059171-988d887df646?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                description: "Лучший университет Японии, известный исследованиями в области технологий и естественных наук.",
+                programs: ["Технологии", "Естественные науки", "Гуманитарные науки", "Международные отношения"],
+                featured: false,
+                country: "japan",
+                price: "medium",
+                programsList: ["Робототехника", "Компьютерные науки", "Биотехнологии", "Международные отношения"]
+            },
+            {
+                id: 5,
+                name: "ETH Zurich",
+                location: "Цюрих, Швейцария",
+                rating: 9.4,
+                image: "https://images.unsplash.com/photo-1562774053-701939374585?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                description: "Ведущий европейский вуз в области технологий, естественных наук и инженерии.",
+                programs: ["Инженерия", "Архитектура", "Математика", "Физика"],
+                featured: false,
+                country: "switzerland",
+                price: "high",
+                programsList: ["Архитектура", "Гражданское строительство", "Математика", "Физика", "Информатика"]
+            },
+            {
+                id: 6,
+                name: "Университет Торонто",
+                location: "Торонто, Канада",
+                rating: 9.1,
+                image: "https://images.unsplash.com/photo-1523580494863-6f3031224c94?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80",
+                description: "Крупнейший университет Канады, известный исследованиями в области медицины и технологий.",
+                programs: ["Медицина", "Бизнес", "Инженерия", "Социальные науки"],
+                featured: false,
+                country: "canada",
+                price: "medium",
+                programsList: ["Медицина", "Бизнес-администрирование", "Инженерия", "Психология", "Социология"]
+            }
+        ];
+
+        // Данные программ
+        const programs = [
+            { name: "Компьютерные науки", university: "Стэнфордский университет", duration: "4 года", cost: "$55,000", language: "Английский", field: "it" },
+            { name: "Международный бизнес", university: "Московский государственный университет", duration: "4 года", cost: "400,000 ₽", language: "Русский", field: "business" },
+            { name: "Биомедицинская инженерия", university: "ETH Zurich", duration: "3 года", cost: "€1,200", language: "Немецкий", field: "engineering" },
+            { name: "Архитектура", university: "Кембриджский университет", duration: "3 года", cost: "£9,250", language: "Английский", field: "engineering" },
+            { name: "Искусственный интеллект", university: "Токийский университет", duration: "2 года", cost: "¥535,800", language: "Японский", field: "it" },
+            { name: "Клиническая медицина", university: "Университет Торонто", duration: "4 года", cost: "$47,000", language: "Английский", field: "medicine" }
+        ];
+
+        // Ответы ИИ-помощника
+        const aiResponses = {
+            "it": "Лучшие университеты для IT-специальностей: Стэнфордский университет, MIT, Кембриджский университет, ETH Zurich. Они предлагают сильные программы в области компьютерных наук, искусственного интеллекта и кибербезопасности. В России обратите внимание на МГУ, МФТИ и МГТУ им. Баумана.",
+            "бюджет": "Для поступления на бюджет в России нужно успешно сдать ЕГЭ по требуемым предметам и участвовать в конкурсе. Также можно подать заявку на государственные стипендии в зарубежных вузах. Многие европейские страны (Германия, Норвегия, Финляндия) предлагают бесплатное или очень доступное образование для иностранцев.",
+            "документы": "Для поступления обычно требуются: паспорт, аттестат/диплом, результаты экзаменов (ЕГЭ, SAT, TOEFL/IELTS), мотивационное письмо, рекомендации, медицинская справка. Конкретный список зависит от университета и страны. Начните подготовку документов за 6-12 месяцев до дедлайна.",
+            "бесплатно": "Бесплатное обучение за рубежом возможно в Германии, Норвегии, Финляндии, Чехии (на чешском языке). Также многие университеты предлагают стипендии, покрывающие стоимость обучения. Ищите программы Erasmus+, Fulbright, DAAD и другие международные стипендиальные программы.",
+            "специальность": "Чтобы выбрать специальность, оцените свои интересы, сильные стороны и карьерные цели. Пройдите профориентационные тесты, поговорите с представителями профессий, изучите рынок труда. Не бойтесь менять направление - многие успешные люди работают не по первой специальности.",
+            "стипендии": "Доступные стипендии: государственные (в России - по результатам ЕГЭ), университетские (за академические достижения), международные (Erasmus+, Fulbright), корпоративные. Ищите информацию на сайтах университетов и специализированных платформах.",
+            "привет": "Привет! Я ваш ИИ-помощник по подбору университетов и программ обучения. Задайте мне любой вопрос о высшем образовании, и я постараюсь помочь!",
+            "default": "Я могу помочь вам с информацией о поступлении в университеты, подбором программ, требованиями к документам и срокам подачи заявок. Задайте более конкретный вопрос!"
+        };
+
+        // DOM элементы
+        const loader = document.getElementById('loader');
+        const header = document.getElementById('main-header');
+        const themeButtons = document.querySelectorAll('.theme-btn');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const featuredUniversitiesContainer = document.getElementById('featured-universities');
+        const catalogUniversitiesContainer = document.getElementById('catalog-universities');
+        const programsTableBody = document.getElementById('programs-table-body');
+        const chatMessages = document.getElementById('chat-messages');
+        const chatInput = document.getElementById('chat-input');
+        const sendButton = document.getElementById('send-button');
+        const quickQuestions = document.querySelectorAll('.quick-question');
+        const modal = document.getElementById('university-modal');
+        const modalClose = document.getElementById('modal-close');
+        const modalContent = document.getElementById('modal-content');
+        const particlesBackground = document.getElementById('particles-background');
+        
+        // Фильтры
+        const countryFilter = document.getElementById('country-filter');
+        const ratingFilter = document.getElementById('rating-filter');
+        const programFilter = document.getElementById('program-filter');
+        const priceFilter = document.getElementById('price-filter');
+
+        // Статистические числа
+        const stat1 = document.getElementById('stat1');
+        const stat2 = document.getElementById('stat2');
+        const stat3 = document.getElementById('stat3');
+        const stat4 = document.getElementById('stat4');
+
+        // Инициализация при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            // Скрываем прелоадер
+            setTimeout(() => {
+                loader.classList.add('hidden');
+            }, 1500);
+            
+            // Установка темной темы по умолчанию
+            setTheme('dark');
+            
+            // Загрузка данных на главной странице
+            renderFeaturedUniversities();
+            
+            // Настройка навигации
+            setupNavigation();
+            
+            // Настройка переключателя тем
+            setupThemeSwitcher();
+            
+            // Настройка ИИ-помощника
+            setupAssistant();
+            
+            // Настройка скрытия/показа шапки при скролле
+            setupHeaderScroll();
+            
+            // Настройка анимации появления элементов при скролле
+            setupScrollAnimations();
+            
+            // Настройка фильтров
+            setupFilters();
+            
+            // Создание частиц на фоне
+            createParticles();
+            
+            // Анимация статистики
+            animateStats();
+            
+            // Настройка модального окна
+            setupModal();
+        });
+
+        // Создание частиц для фона
+        function createParticles() {
+            const colors = ['#6366f1', '#8b5cf6', '#06b6d4', '#ff6b9d', '#ff9e6b'];
+            
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                
+                // Случайные параметры
+                const size = Math.random() * 10 + 5;
+                const color = colors[Math.floor(Math.random() * colors.length)];
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const duration = Math.random() * 20 + 10;
+                const delay = Math.random() * 5;
+                
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+                particle.style.background = color;
+                particle.style.left = `${posX}%`;
+                particle.style.top = `${posY}%`;
+                particle.style.animation = `floatShape ${duration}s infinite ${delay}s linear`;
+                particle.style.opacity = Math.random() * 0.3 + 0.1;
+                
+                particlesBackground.appendChild(particle);
+            }
+        }
+
+        // Анимация статистики
+        function animateStats() {
+            const stats = [524, 1280, 15420, 92];
+            const statElements = [stat1, stat2, stat3, stat4];
+            const durations = [2000, 2500, 3000, 1500];
+            
+            statElements.forEach((element, index) => {
+                const target = stats[index];
+                const duration = durations[index];
+                const step = target / (duration / 16); // 60fps
+                let current = 0;
+                
+                const timer = setInterval(() => {
+                    current += step;
+                    if (current >= target) {
+                        current = target;
+                        clearInterval(timer);
+                    }
+                    
+                    if (index === 3) {
+                        element.textContent = `${Math.floor(current)}%`;
+                    } else {
+                        element.textContent = Math.floor(current).toLocaleString();
+                    }
+                }, 16);
+            });
+        }
+
+        // Рендер избранных университетов на главной
+        function renderFeaturedUniversities() {
+            const featured = universities.filter(u => u.featured);
+            featuredUniversitiesContainer.innerHTML = '';
+            
+            featured.forEach(university => {
+                featuredUniversitiesContainer.appendChild(createUniversityCard(university));
+            });
+        }
+
+        // Рендер всех университетов в каталоге
+        function renderAllUniversities(filteredUniversities = universities) {
+            catalogUniversitiesContainer.innerHTML = '';
+            
+            if (filteredUniversities.length === 0) {
+                catalogUniversitiesContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px;">
+                        <i class="fas fa-search" style="font-size: 4rem; margin-bottom: 20px; color: var(--text-secondary);"></i>
+                        <h3 style="margin-bottom: 15px;">Университеты не найдены</h3>
+                        <p style="color: var(--text-secondary);">Попробуйте изменить параметры фильтрации</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            filteredUniversities.forEach(university => {
+                catalogUniversitiesContainer.appendChild(createUniversityCard(university));
+            });
+        }
+
+        // Рендер таблицы программ
+        function renderProgramsTable() {
+            programsTableBody.innerHTML = '';
+            
+            programs.forEach(program => {
+                const row = document.createElement('tr');
+                
+                row.innerHTML = `
+                    <td><strong>${program.name}</strong></td>
+                    <td>${program.university}</td>
+                    <td>${program.duration}</td>
+                    <td>${program.cost}</td>
+                    <td>${program.language}</td>
+                    <td><button class="apply-button">Подать заявку</button></td>
+                `;
+                
+                programsTableBody.appendChild(row);
+            });
+        }
+
+        // Создание карточки университета
+        function createUniversityCard(university) {
+            const card = document.createElement('div');
+            card.className = 'university-card reveal';
+            card.setAttribute('data-id', university.id);
+            
+            card.innerHTML = `
+                <div class="university-image">
+                    <img src="${university.image}" alt="${university.name}">
+                    <div class="university-rating">
+                        <i class="fas fa-star"></i> ${university.rating}
+                    </div>
+                </div>
+                <div class="university-content">
+                    <h3>${university.name}</h3>
+                    <div class="university-location">
+                        <i class="fas fa-map-marker-alt"></i> ${university.location}
+                    </div>
+                    <p class="university-description">${university.description}</p>
+                    <div class="university-programs">
+                        ${university.programs.map(program => `<span class="program-tag">${program}</span>`).join('')}
+                    </div>
+                    <div class="card-footer">
+                        <a href="#" class="view-details" data-id="${university.id}">
+                            <span>Подробнее</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </a>
+                        <button class="favorite-btn" data-id="${university.id}">
+                            <i class="far fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            `;
+            
+            return card;
+        }
+
+        // Настройка навигации между страницами
+        function setupNavigation() {
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    
+                    // Удаляем активный класс у всех ссылок
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    // Добавляем активный класс текущей ссылке
+                    this.classList.add('active');
+                    
+                    // Получаем идентификатор страницы
+                    const pageId = this.getAttribute('data-page');
+                    
+                    // Скрываем все страницы
+                    pages.forEach(page => page.classList.remove('active'));
+                    
+                    // Показываем выбранную страницу
+                    const targetPage = document.getElementById(`${pageId}-page`);
+                    targetPage.classList.add('active');
+                    
+                    // Загружаем данные для страницы, если нужно
+                    switch(pageId) {
+                        case 'catalog':
+                            renderAllUniversities();
+                            break;
+                        case 'programs':
+                            renderProgramsTable();
+                            break;
+                    }
+                    
+                    // Прокрутка к верху страницы
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                });
+            });
+            
+            // Обработка клика по логотипу
+            document.querySelector('.logo').addEventListener('click', function(e) {
+                e.preventDefault();
+                navLinks[0].click(); // Активируем первую ссылку (Главная)
+            });
+            
+            // Обработка клика по кнопке CTA
+            document.querySelector('.cta-button').addEventListener('click', function(e) {
+                e.preventDefault();
+                navLinks[1].click(); // Активируем вторую ссылку (Университеты)
+            });
+        }
+
+        // Настройка переключателя тем
+        function setupThemeSwitcher() {
+            themeButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Удаляем активный класс у всех кнопок
+                    themeButtons.forEach(btn => btn.classList.remove('active'));
+                    // Добавляем активный класс текущей кнопке
+                    this.classList.add('active');
+                    
+                    // Устанавливаем выбранную тему
+                    const theme = this.getAttribute('data-theme');
+                    setTheme(theme);
+                    
+                    // Сохраняем тему в localStorage
+                    localStorage.setItem('universe-theme', theme);
+                });
+            });
+            
+            // Проверяем сохраненную тему
+            const savedTheme = localStorage.getItem('universe-theme');
+            if (savedTheme) {
+                // Активируем соответствующую кнопку
+                document.querySelector(`.theme-btn[data-theme="${savedTheme}"]`).click();
+            }
+        }
+
+        // Установка темы
+        function setTheme(theme) {
+            // Удаляем все классы тем
+            document.body.classList.remove('light-theme', 'colorful-theme');
+            
+            // Добавляем класс выбранной темы
+            if (theme !== 'dark') {
+                document.body.classList.add(`${theme}-theme`);
+            }
+        }
+
+        // Настройка фильтров
+        function setupFilters() {
+            const filterElements = [countryFilter, ratingFilter, programFilter, priceFilter];
+            
+            filterElements.forEach(filter => {
+                filter.addEventListener('change', applyFilters);
+            });
+        }
+
+        // Применение фильтров
+        function applyFilters() {
+            const country = countryFilter.value;
+            const rating = ratingFilter.value;
+            const program = programFilter.value;
+            const price = priceFilter.value;
+            
+            let filtered = universities;
+            
+            // Фильтрация по стране
+            if (country !== 'all') {
+                filtered = filtered.filter(u => u.country === country);
+            }
+            
+            // Фильтрация по рейтингу
+            if (rating !== 'all') {
+                const minRating = parseFloat(rating);
+                filtered = filtered.filter(u => u.rating >= minRating);
+            }
+            
+            // Фильтрация по цене
+            if (price !== 'all') {
+                filtered = filtered.filter(u => u.price === price);
+            }
+            
+            // Рендер отфильтрованных университетов
+            renderAllUniversities(filtered);
+        }
+
+        // Настройка ИИ-помощника
+        function setupAssistant() {
+            // Отправка сообщения по клику на кнопку
+            sendButton.addEventListener('click', sendMessage);
+            
+            // Отправка сообщения по нажатию Enter
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+            
+            // Обработка быстрых вопросов
+            quickQuestions.forEach(question => {
+                question.addEventListener('click', function() {
+                    const questionText = this.getAttribute('data-question');
+                    chatInput.value = questionText;
+                    sendMessage();
+                });
+            });
+        }
+
+        // Отправка сообщения в чат
+        function sendMessage() {
+            const messageText = chatInput.value.trim();
+            
+            if (!messageText) return;
+            
+            // Добавляем сообщение пользователя
+            addMessage(messageText, 'user');
+            
+            // Очищаем поле ввода
+            chatInput.value = '';
+            
+            // Имитация задержки ответа ИИ
+            setTimeout(() => {
+                // Получаем ответ ИИ
+                const aiResponse = getAIResponse(messageText);
+                addMessage(aiResponse, 'ai');
+                
+                // Прокрутка к последнему сообщению
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }, 800 + Math.random() * 800);
+        }
+
+        // Добавление сообщения в чат
+        function addMessage(text, sender) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            messageDiv.innerHTML = `<p>${text}</p>`;
+            
+            chatMessages.appendChild(messageDiv);
+            
+            // Прокрутка к последнему сообщению
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Получение ответа от ИИ
+        function getAIResponse(question) {
+            const lowerQuestion = question.toLowerCase();
+            
+            if (lowerQuestion.includes('it') || lowerQuestion.includes('компьютер') || lowerQuestion.includes('программирование')) {
+                return aiResponses.it;
+            } else if (lowerQuestion.includes('бюджет') || lowerQuestion.includes('бесплатн')) {
+                return aiResponses.бюджет;
+            } else if (lowerQuestion.includes('документ')) {
+                return aiResponses.документы;
+            } else if (lowerQuestion.includes('бесплатн') || lowerQuestion.includes('за рубежом')) {
+                return aiResponses.бесплатно;
+            } else if (lowerQuestion.includes('специальност') || lowerQuestion.includes('выбор')) {
+                return aiResponses.специальность;
+            } else if (lowerQuestion.includes('стипенд') || lowerQuestion.includes('грант')) {
+                return aiResponses.стипендии;
+            } else if (lowerQuestion.includes('привет') || lowerQuestion.includes('здравствуй')) {
+                return aiResponses.привет;
+            } else {
+                return aiResponses.default;
+            }
+        }
+
+        // Настройка скрытия/показа шапки при скролле
+        function setupHeaderScroll() {
+            let lastScrollTop = 0;
+            
+            window.addEventListener('scroll', function() {
+                const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                
+                if (scrollTop > lastScrollTop && scrollTop > 100) {
+                    // Прокрутка вниз
+                    header.classList.add('hidden');
+                } else {
+                    // Прокрутка вверх
+                    header.classList.remove('hidden');
+                }
+                
+                lastScrollTop = scrollTop;
+            });
+        }
+
+        // Настройка анимаций при скролле
+        function setupScrollAnimations() {
+            const reveals = document.querySelectorAll('.reveal');
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            
+            reveals.forEach(element => {
+                observer.observe(element);
+            });
+        }
+
+        // Настройка модального окна
+        function setupModal() {
+            // Закрытие модального окна
+            modalClose.addEventListener('click', () => {
+                modal.classList.remove('active');
+            });
+            
+            // Закрытие при клике вне модального окна
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            });
+            
+            // Обработка клика по кнопке "Подробнее"
+            document.addEventListener('click', (e) => {
+                if (e.target.closest('.view-details')) {
+                    e.preventDefault();
+                    const id = e.target.closest('.view-details').getAttribute('data-id');
+                    const university = universities.find(u => u.id == id);
+                    if (university) {
+                        showUniversityModal(university);
+                    }
+                }
+                
+                // Обработка клика по кнопке "Избранное"
+                if (e.target.closest('.favorite-btn')) {
+                    const btn = e.target.closest('.favorite-btn');
+                    btn.classList.toggle('active');
+                    btn.querySelector('i').classList.toggle('far');
+                    btn.querySelector('i').classList.toggle('fas');
+                    
+                    // Анимация
+                    btn.style.transform = 'scale(1.3)';
+                    setTimeout(() => {
+                        btn.style.transform = 'scale(1)';
+                    }, 300);
+                }
+            });
+        }
+
+        // Показать модальное окно с информацией об университете
+        function showUniversityModal(university) {
+            modalContent.innerHTML = `
+                <div style="padding: 50px;">
+                    <div style="display: flex; gap: 40px; margin-bottom: 40px;">
+                        <div style="flex: 1;">
+                            <div style="height: 300px; border-radius: 20px; overflow: hidden; margin-bottom: 30px;">
+                                <img src="${university.image}" alt="${university.name}" style="width: 100%; height: 100%; object-fit: cover;">
+                            </div>
+                            <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+                                <div style="background: var(--gradient); color: white; padding: 15px 25px; border-radius: 15px; text-align: center;">
+                                    <div style="font-size: 1.2rem; font-weight: 600;">Рейтинг</div>
+                                    <div style="font-size: 2.5rem; font-weight: 800;">${university.rating}</div>
+                                </div>
+                                <div style="background: rgba(99, 102, 241, 0.1); padding: 15px 25px; border-radius: 15px; text-align: center; flex: 1;">
+                                    <div style="font-size: 1.2rem; font-weight: 600; margin-bottom: 10px;">Страна</div>
+                                    <div style="font-size: 1.3rem; font-weight: 600;">${university.location.split(', ')[1]}</div>
+                                </div>
+                            </div>
+                        </div>
+                        <div style="flex: 1.5;">
+                            <h2 style="font-size: 2.5rem; margin-bottom: 20px; background: var(--gradient-text); -webkit-background-clip: text; -webkit-text-fill-color: transparent;">${university.name}</h2>
+                            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 25px; color: var(--text-secondary);">
+                                <i class="fas fa-map-marker-alt"></i>
+                                <span style="font-size: 1.2rem;">${university.location}</span>
+                            </div>
+                            <p style="font-size: 1.1rem; line-height: 1.7; margin-bottom: 30px;">${university.description}</p>
+                            <div style="margin-bottom: 30px;">
+                                <h3 style="font-size: 1.5rem; margin-bottom: 15px;">Программы обучения</h3>
+                                <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+                                    ${university.programsList.map(program => `<span style="background: rgba(99, 102, 241, 0.1); color: var(--primary-color); padding: 10px 20px; border-radius: 50px; border: 1px solid rgba(99, 102, 241, 0.3);">${program}</span>`).join('')}
+                                </div>
+                            </div>
+                            <button class="cta-button" style="width: 100%; justify-content: center;">
+                                <span>Подать заявку</span>
+                                <i class="fas fa-rocket"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            modal.classList.add('active');
+        }
+    </script>
+</body>
+</html>

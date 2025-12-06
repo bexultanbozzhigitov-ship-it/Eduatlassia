@@ -1,19 +1,19 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { universitiesAPI, comparisonAPI } from '@/lib/api'
-import { ScaleIcon, XMarkIcon } from '@heroicons/react/24/outline'
-
-interface University {
-  id: number
-  name: string
-  city?: string
-  student_count?: number
-  faculty_count?: number
-  founded_year?: number
-  ranking_national?: number
-  logo_url?: string
-}
+import { universitiesAPI, comparisonAPI, University } from '@/lib/api'
+import { 
+  ScaleIcon, 
+  XMarkIcon,
+  CheckIcon,
+  MapPinIcon,
+  UsersIcon,
+  CalendarIcon,
+  TrophyIcon,
+  AcademicCapIcon,
+  ArrowLeftIcon,
+  ArrowTopRightOnSquareIcon
+} from '@heroicons/react/24/outline'
 
 interface ComparisonData {
   universities: any[]
@@ -25,6 +25,7 @@ export default function ComparisonPage() {
   const [selectedUniversities, setSelectedUniversities] = useState<number[]>([])
   const [comparisonData, setComparisonData] = useState<ComparisonData | null>(null)
   const [loading, setLoading] = useState(false)
+  const [loadingList, setLoadingList] = useState(true)
 
   useEffect(() => {
     fetchUniversities()
@@ -32,10 +33,13 @@ export default function ComparisonPage() {
 
   const fetchUniversities = async () => {
     try {
+      setLoadingList(true)
       const response = await universitiesAPI.getAll({ limit: 100 })
       setUniversities(response.data)
     } catch (error) {
       console.error('Error fetching universities:', error)
+    } finally {
+      setLoadingList(false)
     }
   }
 
@@ -45,17 +49,12 @@ export default function ComparisonPage() {
     } else {
       if (selectedUniversities.length < 5) {
         setSelectedUniversities([...selectedUniversities, id])
-      } else {
-        alert('Можно сравнить максимум 5 университетов')
       }
     }
   }
 
   const handleCompare = async () => {
-    if (selectedUniversities.length < 2) {
-      alert('Выберите минимум 2 университета для сравнения')
-      return
-    }
+    if (selectedUniversities.length < 2) return
 
     setLoading(true)
     try {
@@ -63,7 +62,6 @@ export default function ComparisonPage() {
       setComparisonData(response.data)
     } catch (error) {
       console.error('Error comparing universities:', error)
-      alert('Ошибка при сравнении университетов')
     } finally {
       setLoading(false)
     }
@@ -75,18 +73,18 @@ export default function ComparisonPage() {
   }
 
   return (
-    <div className="min-h-screen bg-gray-50 py-12 px-4">
-      <div className="container mx-auto max-w-7xl">
+    <div className="min-h-screen pt-24 pb-16">
+      <div className="container mx-auto px-4 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-pink-600 to-purple-600 rounded-full mb-4">
-            <ScaleIcon className="w-8 h-8 text-white" />
+        <div className="text-center mb-12 animate-fadeIn">
+          <div className="inline-flex items-center justify-center w-20 h-20 bg-gradient-to-br from-pink-500 to-purple-600 rounded-2xl mb-6 glow">
+            <ScaleIcon className="w-10 h-10 text-white" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">
-            Сравнение университетов
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold font-space-grotesk mb-6">
+            <span className="gradient-text">Сравнение</span> университетов
           </h1>
-          <p className="text-lg text-gray-600">
-            Выберите университеты для сравнения характеристик
+          <p className="text-xl text-[var(--text-secondary)] max-w-3xl mx-auto">
+            Выберите до 5 университетов для детального сравнения характеристик
           </p>
         </div>
 
@@ -94,17 +92,22 @@ export default function ComparisonPage() {
           <>
             {/* Selected Universities */}
             {selectedUniversities.length > 0 && (
-              <div className="mb-8 bg-white p-6 rounded-xl shadow-md">
-                <div className="flex justify-between items-center mb-4">
-                  <h2 className="text-xl font-bold text-gray-900">
-                    Выбрано: {selectedUniversities.length}/5
+              <div className="card-neon p-6 mb-8 animate-fadeIn">
+                <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-4">
+                  <h2 className="text-xl font-bold">
+                    Выбрано: <span className="gradient-text">{selectedUniversities.length}/5</span>
                   </h2>
                   <button
                     onClick={handleCompare}
-                    disabled={selectedUniversities.length < 2}
-                    className="px-6 py-2 bg-gradient-to-r from-pink-600 to-purple-600 text-white rounded-lg hover:from-pink-700 hover:to-purple-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all"
+                    disabled={selectedUniversities.length < 2 || loading}
+                    className="btn-neon disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Сравнить
+                    {loading ? (
+                      <div className="loader w-5 h-5" />
+                    ) : (
+                      <ScaleIcon className="w-5 h-5" />
+                    )}
+                    <span>Сравнить</span>
                   </button>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -113,14 +116,14 @@ export default function ComparisonPage() {
                     return uni ? (
                       <div
                         key={id}
-                        className="flex items-center gap-2 bg-blue-100 text-blue-800 px-4 py-2 rounded-full"
+                        className="flex items-center gap-2 bg-[rgba(99,102,241,0.2)] text-[var(--primary-color)] px-4 py-2 rounded-full border border-[rgba(99,102,241,0.3)]"
                       >
-                        <span>{uni.name}</span>
+                        <span className="font-medium">{uni.name}</span>
                         <button
                           onClick={() => toggleUniversity(id)}
-                          className="hover:bg-blue-200 rounded-full p-1"
+                          className="w-5 h-5 rounded-full bg-[rgba(99,102,241,0.3)] flex items-center justify-center hover:bg-[rgba(99,102,241,0.5)] transition-colors"
                         >
-                          <XMarkIcon className="w-4 h-4" />
+                          <XMarkIcon className="w-3 h-3" />
                         </button>
                       </div>
                     ) : null
@@ -130,125 +133,195 @@ export default function ComparisonPage() {
             )}
 
             {/* University Selection */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {universities.map(university => (
-                <div
-                  key={university.id}
-                  onClick={() => toggleUniversity(university.id)}
-                  className={`bg-white rounded-xl p-6 shadow-md cursor-pointer transition-all ${
-                    selectedUniversities.includes(university.id)
-                      ? 'ring-4 ring-blue-500 transform scale-105'
-                      : 'hover:shadow-lg'
-                  }`}
-                >
-                  <div className="flex justify-between items-start mb-4">
-                    <h3 className="text-xl font-bold text-gray-900">
-                      {university.name}
-                    </h3>
-                    {selectedUniversities.includes(university.id) && (
-                      <div className="w-6 h-6 bg-blue-500 rounded-full flex items-center justify-center">
-                        <span className="text-white text-sm">✓</span>
+            {loadingList ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {[1, 2, 3, 4, 5, 6].map((i) => (
+                  <div key={i} className="card-neon p-6">
+                    <div className="h-6 skeleton w-3/4 mb-4" />
+                    <div className="space-y-2">
+                      <div className="h-4 skeleton w-1/2" />
+                      <div className="h-4 skeleton w-2/3" />
+                      <div className="h-4 skeleton w-1/3" />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {universities.map((university, index) => {
+                  const isSelected = selectedUniversities.includes(university.id)
+                  return (
+                    <div
+                      key={university.id}
+                      onClick={() => toggleUniversity(university.id)}
+                      className={`card-neon p-6 cursor-pointer transition-all duration-300 animate-fadeIn ${
+                        isSelected
+                          ? 'ring-2 ring-[var(--primary-color)] scale-[1.02]'
+                          : 'hover:scale-[1.01]'
+                      }`}
+                      style={{ animationDelay: `${index * 0.03}s` }}
+                    >
+                      <div className="flex justify-between items-start mb-4">
+                        <h3 className="text-lg font-bold gradient-text pr-2">
+                          {university.name}
+                        </h3>
+                        <div className={`w-6 h-6 rounded-full flex items-center justify-center transition-all ${
+                          isSelected 
+                            ? 'bg-gradient-to-br from-indigo-500 to-purple-600 shadow-lg' 
+                            : 'bg-[var(--surface-light)] border border-[rgba(99,102,241,0.3)]'
+                        }`}>
+                          {isSelected && <CheckIcon className="w-4 h-4 text-white" />}
+                        </div>
                       </div>
-                    )}
-                  </div>
-                  <div className="space-y-2 text-sm text-gray-600">
-                    <p>📍 {university.city}</p>
-                    <p>👥 {university.student_count?.toLocaleString()} студентов</p>
-                    <p>📅 Основан: {university.founded_year}</p>
-                    {university.ranking_national && (
-                      <p>🏆 Рейтинг: #{university.ranking_national}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
+                      
+                      <div className="space-y-2 text-sm text-[var(--text-secondary)]">
+                        {university.city && (
+                          <div className="flex items-center gap-2">
+                            <MapPinIcon className="w-4 h-4 text-[var(--primary-color)]" />
+                            <span>{university.city}</span>
+                          </div>
+                        )}
+                        {university.student_count && (
+                          <div className="flex items-center gap-2">
+                            <UsersIcon className="w-4 h-4 text-green-500" />
+                            <span>{university.student_count.toLocaleString()} студентов</span>
+                          </div>
+                        )}
+                        {university.founded_year && (
+                          <div className="flex items-center gap-2">
+                            <CalendarIcon className="w-4 h-4 text-orange-500" />
+                            <span>Основан: {university.founded_year}</span>
+                          </div>
+                        )}
+                        {university.ranking_national && (
+                          <div className="flex items-center gap-2">
+                            <TrophyIcon className="w-4 h-4 text-yellow-500" />
+                            <span>Рейтинг: #{university.ranking_national}</span>
+                          </div>
+                        )}
+                      </div>
+                    </div>
+                  )
+                })}
+              </div>
+            )}
           </>
         ) : (
-          <>
-            {/* Comparison Results */}
+          /* Comparison Results */
+          <div className="animate-fadeIn">
             <div className="mb-6">
               <button
                 onClick={resetComparison}
-                className="px-6 py-2 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-all"
+                className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[var(--surface-color)] border border-[rgba(99,102,241,0.2)] hover:bg-[var(--surface-light)] transition-colors"
               >
-                ← Вернуться к выбору
+                <ArrowLeftIcon className="w-5 h-5" />
+                <span>Вернуться к выбору</span>
               </button>
             </div>
 
-            <div className="bg-white rounded-xl shadow-xl overflow-hidden">
+            <div className="card-neon overflow-hidden">
               <div className="overflow-x-auto">
-                <table className="w-full">
-                  <thead className="bg-gradient-to-r from-pink-600 to-purple-600 text-white">
-                    <tr>
-                      <th className="px-6 py-4 text-left">Характеристика</th>
+                <table className="table-neon min-w-[800px]">
+                  <thead>
+                    <tr className="bg-gradient-to-r from-pink-500/20 to-purple-600/20">
+                      <th className="text-left">Характеристика</th>
                       {comparisonData.universities.map(uni => (
-                        <th key={uni.id} className="px-6 py-4 text-left">
-                          {uni.name}
+                        <th key={uni.id} className="text-left">
+                          <span className="gradient-text">{uni.name}</span>
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-200">
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Город</td>
+                  <tbody>
+                    <tr>
+                      <td className="font-semibold">
+                        <div className="flex items-center gap-2">
+                          <MapPinIcon className="w-5 h-5 text-[var(--primary-color)]" />
+                          Город
+                        </div>
+                      </td>
                       {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">{uni.city}</td>
+                        <td key={uni.id}>{uni.city || '—'}</td>
                       ))}
                     </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Количество студентов</td>
+                    <tr>
+                      <td className="font-semibold">
+                        <div className="flex items-center gap-2">
+                          <UsersIcon className="w-5 h-5 text-green-500" />
+                          Студенты
+                        </div>
+                      </td>
                       {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">
-                          {uni.student_count?.toLocaleString() || 'Н/Д'}
+                        <td key={uni.id}>
+                          {uni.student_count?.toLocaleString() || '—'}
                         </td>
                       ))}
                     </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Количество преподавателей</td>
+                    <tr>
+                      <td className="font-semibold">
+                        <div className="flex items-center gap-2">
+                          <AcademicCapIcon className="w-5 h-5 text-purple-500" />
+                          Преподаватели
+                        </div>
+                      </td>
                       {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">
-                          {uni.faculty_count?.toLocaleString() || 'Н/Д'}
+                        <td key={uni.id}>
+                          {uni.faculty_count?.toLocaleString() || '—'}
                         </td>
                       ))}
                     </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Год основания</td>
+                    <tr>
+                      <td className="font-semibold">
+                        <div className="flex items-center gap-2">
+                          <CalendarIcon className="w-5 h-5 text-orange-500" />
+                          Год основания
+                        </div>
+                      </td>
                       {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">
-                          {uni.founded_year || 'Н/Д'}
+                        <td key={uni.id}>{uni.founded_year || '—'}</td>
+                      ))}
+                    </tr>
+                    <tr>
+                      <td className="font-semibold">
+                        <div className="flex items-center gap-2">
+                          <TrophyIcon className="w-5 h-5 text-yellow-500" />
+                          Рейтинг
+                        </div>
+                      </td>
+                      {comparisonData.universities.map(uni => (
+                        <td key={uni.id}>
+                          {uni.ranking_national ? (
+                            <span className="tag">#{uni.ranking_national}</span>
+                          ) : '—'}
                         </td>
                       ))}
                     </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Национальный рейтинг</td>
+                    <tr>
+                      <td className="font-semibold">
+                        <div className="flex items-center gap-2">
+                          <ScaleIcon className="w-5 h-5 text-pink-500" />
+                          Программ
+                        </div>
+                      </td>
                       {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">
-                          {uni.ranking_national ? `#${uni.ranking_national}` : 'Н/Д'}
-                        </td>
+                        <td key={uni.id}>{uni.programs_count || 0}</td>
                       ))}
                     </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Количество программ</td>
+                    <tr>
+                      <td className="font-semibold">Веб-сайт</td>
                       {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">
-                          {uni.programs_count || 0}
-                        </td>
-                      ))}
-                    </tr>
-                    <tr className="hover:bg-gray-50">
-                      <td className="px-6 py-4 font-semibold">Веб-сайт</td>
-                      {comparisonData.universities.map(uni => (
-                        <td key={uni.id} className="px-6 py-4">
+                        <td key={uni.id}>
                           {uni.website ? (
                             <a 
                               href={uni.website} 
                               target="_blank" 
                               rel="noopener noreferrer"
-                              className="text-blue-600 hover:underline"
+                              className="inline-flex items-center gap-1 text-[var(--primary-color)] hover:underline"
                             >
                               Перейти
+                              <ArrowTopRightOnSquareIcon className="w-4 h-4" />
                             </a>
-                          ) : 'Н/Д'}
+                          ) : '—'}
                         </td>
                       ))}
                     </tr>
@@ -256,11 +329,9 @@ export default function ComparisonPage() {
                 </table>
               </div>
             </div>
-          </>
+          </div>
         )}
       </div>
     </div>
   )
 }
-
-

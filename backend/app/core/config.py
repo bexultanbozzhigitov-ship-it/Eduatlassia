@@ -2,16 +2,16 @@ from pydantic_settings import BaseSettings
 from typing import List
 
 class Settings(BaseSettings):
-    # Database
-    DATABASE_URL: str = "postgresql://postgres:postgres@localhost:5432/datahub_db"
+    # Database - SQLite by default for easy local development
+    DATABASE_URL: str = "sqlite:///./eduatlassia.db"
     
     # Security
     SECRET_KEY: str = "your-secret-key-change-in-production"
     ALGORITHM: str = "HS256"
     ACCESS_TOKEN_EXPIRE_MINUTES: int = 30
     
-    # OpenAI
-    OPENAI_API_KEY: str = ""
+    # Google Gemini AI
+    GEMINI_API_KEY: str = "AIzaSyAaXRWPNmyNQCeVBVYpdI4TNgNeCQVbvdY"
     
     # ChromaDB
     CHROMA_PERSIST_DIRECTORY: str = "./chroma_db"
@@ -23,8 +23,7 @@ class Settings(BaseSettings):
     ]
     
     # AI Settings
-    AI_MODEL: str = "gpt-3.5-turbo"
-    EMBEDDING_MODEL: str = "text-embedding-ada-002"
+    AI_MODEL: str = "gemini-2.0-flash"
     
     class Config:
         env_file = ".env"

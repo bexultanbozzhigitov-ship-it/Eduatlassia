@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
-from typing import List, Optional
+from typing import List, Optional, Union, Any
 from app.database import get_db
 from app.models.university import University
 from pydantic import BaseModel
@@ -29,16 +29,16 @@ class UniversityBase(BaseModel):
 
 class UniversityResponse(UniversityBase):
     id: int
-    achievements: Optional[dict] = None
-    leadership: Optional[dict] = None
-    images: Optional[dict] = None
+    achievements: Optional[Any] = None
+    leadership: Optional[Any] = None
+    images: Optional[Any] = None
     ranking_national: Optional[int] = None
     ranking_international: Optional[int] = None
     
     class Config:
         from_attributes = True
 
-@router.get("/", response_model=List[UniversityResponse])
+@router.get("/")
 async def get_universities(
     skip: int = 0,
     limit: int = 100,
@@ -52,7 +52,38 @@ async def get_universities(
         query = query.filter(University.city == city)
     
     universities = query.offset(skip).limit(limit).all()
-    return universities
+    
+    # Преобразуем в словари, сохраняя все поля как есть
+    result = []
+    for uni in universities:
+        uni_dict = {
+            "id": uni.id,
+            "name": uni.name,
+            "name_kz": uni.name_kz,
+            "name_en": uni.name_en,
+            "description": uni.description,
+            "mission": uni.mission,
+            "history": uni.history,
+            "city": uni.city,
+            "address": uni.address,
+            "website": uni.website,
+            "email": uni.email,
+            "phone": uni.phone,
+            "student_count": uni.student_count,
+            "faculty_count": uni.faculty_count,
+            "founded_year": uni.founded_year,
+            "logo_url": uni.logo_url,
+            "cover_image_url": uni.cover_image_url,
+            "rector": uni.rector,
+            "ranking_national": uni.ranking_national,
+            "ranking_international": uni.ranking_international,
+            "achievements": uni.achievements,  # Может быть list или dict
+            "leadership": uni.leadership,
+            "images": uni.images,
+        }
+        result.append(uni_dict)
+    
+    return result
 
 @router.get("/{university_id}", response_model=UniversityResponse)
 async def get_university(university_id: int, db: Session = Depends(get_db)):
